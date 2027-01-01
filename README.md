@@ -55,6 +55,23 @@ node tests/prediction-tests.js
 
 ## Deploy for $0 with GitHub Pages
 
+The local git repo is already initialized with only the public files committed (private data and internal docs are gitignored). Two ways to deploy:
+
+### Option A — Push with git (fastest)
+
+1. Create a free GitHub account if you don't already have one.
+2. Create a new repository, for example `lunacycle`.
+3. Run:
+
+```bash
+git remote add origin https://github.com/YOUR-USERNAME/lunacycle.git
+git push -u origin main
+```
+
+4. Skip to **Turn on Pages** below.
+
+### Option B — Upload through the GitHub website
+
 1. Create a free GitHub account if you don't already have one.
 2. Create a new public repository, for example `lunacycle`.
 3. Upload these files/folders only:
@@ -71,13 +88,16 @@ node tests/prediction-tests.js
    - `notion-import.private.json`
    - `SYSTEM_INSTRUCTION.md`
    - `lunacycle-delivery/`
-5. In the repo, go to **Settings → Pages**.
-6. Under **Build and deployment**, choose:
+
+### Turn on Pages
+
+1. In the repo, go to **Settings → Pages**.
+2. Under **Build and deployment**, choose:
    - Source: **Deploy from a branch**
    - Branch: **main**
    - Folder: **/(root)**
-7. Save and wait a minute or two.
-8. GitHub will give you a URL like:
+3. Save and wait a minute or two.
+4. GitHub will give you a URL like:
 
 ```text
 https://YOUR-USERNAME.github.io/lunacycle/
