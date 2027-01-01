@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LunaCycle">
+  <meta name="description" content="A private menstrual cycle and moon phase tracker.">
+  <title>LunaCycle — Period & Moon Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Private lunar cycle tracker</p>
+        <h1>LunaCycle</h1>
+        <p class="hero-copy">Track bleeding days, symptoms, moods, cycle predictions, and moon phases — without sending your data anywhere.</p>
+      </div>
+      <button id="installButton" class="button ghost hidden" type="button">Install app</button>
+    </header>
+
+    <nav class="section-nav" aria-label="App sections">
+      <a href="#today">Today</a>
+      <a href="#log">Log</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#forecast">Forecast</a>
+      <a href="#settings">Data</a>
+    </nav>
+
+    <main>
+      <section id="today" class="grid two-column" aria-labelledby="todayTitle">
+        <article class="card primary-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="todayTitle">Cycle status</h2>
+            </div>
+            <span id="todayDate" class="pill"></span>
+          </div>
+          <div id="todayContent" class="today-content"></div>
+        </article>
+
+        <article class="card moon-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Moon</p>
+              <h2>Tonight’s phase</h2>
+            </div>
+          </div>
+          <div id="moonContent" class="moon-content"></div>
+        </article>
+      </section>
+
+      <section id="log" class="card" aria-labelledby="logTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Daily log</p>
+            <h2 id="logTitle">How are you feeling?</h2>
+            <p class="muted">Consecutive bleeding days are grouped automatically. The first day becomes cycle day 1.</p>
+          </div>
+          <button id="logTodayButton" class="button secondary" type="button">Log bleeding today</button>
+        </div>
+
+        <form id="logForm" class="log-form">
+          <div class="form-grid">
+            <label>
+              <span>Date</span>
+              <input id="logDate" name="logDate" type="date" required>
+            </label>
+
+            <label class="toggle-row">
+              <input id="periodDay" name="periodDay" type="checkbox">
+              <span>Bleeding day</span>
+            </label>
+
+            <label>
+              <span>Flow</span>
+              <select id="flow" name="flow">
+                <option value="">Not set</option>
+                <option value="light">🩸 Light</option>
+                <option value="medium">🩸🩸 Medium</option>
+                <option value="heavy">🩸🩸🩸 Heavy</option>
+                <option value="very-heavy">🩸🩸🩸🩸 Very heavy</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Cramps</span>
+              <select id="cramps" name="cramps">
+                <option value="">Not set</option>
+                <option value="None">None</option>
+                <option value="Okay">Okay</option>
+                <option value="Bad">Bad</option>
+                <option value="horrible">Horrible</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Energy</span>
+              <select id="energy" name="energy">
+                <option value="">Not set</option>
+                <option value="1">▰▱▱▱▱ Very low</option>
+                <option value="2">▰▰▱▱▱ Low</option>
+                <option value="3">▰▰▰▱▱ Medium</option>
+                <option value="4">▰▰▰▰▱ Good</option>
+                <option value="5">▰▰▰▰▰ High</option>
+              </select>
+            </label>
+
+            <label class="toggle-row">
+              <input id="intimate" name="intimate" type="checkbox">
+              <span>Intimate</span>
+            </label>
+          </div>
+
+          <details class="option-group" open>
+            <summary>Symptoms</summary>
+            <div id="symptomsOptions" class="chip-grid"></div>
+          </details>
+
+          <details class="option-group">
+            <summary>Mood</summary>
+            <div id="moodsOptions" class="chip-grid"></div>
+          </details>
+
+          <details class="option-group">
+            <summary>Exercise</summary>
+            <div id="exerciseOptions" class="chip-grid"></div>
+          </details>
+
+          <details class="option-group">
+            <summary>Meds & substances</summary>
+            <div id="medsOptions" class="chip-grid"></div>
+          </details>
+
+          <label class="notes-field">
+            <span>Notes</span>
+            <textarea id="notes" name="notes" rows="4" placeholder="Anything worth remembering today?"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="button primary" type="submit">Save log</button>
+            <button id="deleteLogButton" class="button danger" type="button">Delete this day</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="calendar" class="card" aria-labelledby="calendarTitle">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Calendar</p>
+            <h2 id="calendarTitle">Month view</h2>
+          </div>
+          <div class="calendar-controls">
+            <button id="previousMonth" class="icon-button" type="button" aria-label="Previous month">‹</button>
+            <strong id="monthLabel"></strong>
+            <button id="nextMonth" class="icon-button" type="button" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="legend" aria-label="Calendar legend">
+          <span><i class="legend-dot logged"></i> Logged period</span>
+          <span><i class="legend-dot predicted"></i> Predicted period</span>
+          <span><i class="legend-dot fertile"></i> Fertile window</span>
+          <span><i class="legend-dot ovulation"></i> Est. ovulation</span>
+        </div>
+      </section>
+
+      <section id="insights" class="grid two-column" aria-label="Insights">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Patterns</p>
+              <h2>Cycle insights</h2>
+            </div>
+          </div>
+          <div id="insightsContent" class="stat-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Lunar overlay</p>
+              <h2>Moon pattern</h2>
+            </div>
+          </div>
+          <div id="moonPatternContent" class="stat-list"></div>
+          <p class="fine-print">Moon phases are shown for pattern-spotting only. Your predictions come from your logged cycle history, not lunar magic.</p>
+        </article>
+      </section>
+
+      <section id="forecast" class="card" aria-labelledby="forecastTitle">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Next up</p>
+            <h2 id="forecastTitle">Estimated cycles</h2>
+          </div>
+        </div>
+        <div id="forecastContent" class="forecast-list"></div>
+      </section>
+
+      <section id="history" class="card" aria-labelledby="historyTitle">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2 id="historyTitle">Period history</h2>
+          </div>
+        </div>
+        <div id="historyContent" class="history-list"></div>
+      </section>
+
+      <section id="settings" class="card" aria-labelledby="settingsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Data & settings</p>
+            <h2 id="settingsTitle">Your data stays on this device</h2>
+            <p class="muted">Import the private JSON file once on your phone. After that, everything is stored locally in the app.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            <span>Fallback cycle length</span>
+            <input id="cycleLengthSetting" type="number" min="15" max="120" step="1">
+          </label>
+          <label>
+            <span>Fallback period length</span>
+            <input id="periodLengthSetting" type="number" min="1" max="15" step="1">
+          </label>
+          <label class="toggle-row">
+            <input id="lunarOverlaySetting" type="checkbox">
+            <span>Show moon phases in calendar</span>
+          </label>
+        </div>
+
+        <div class="data-actions">
+          <button id="exportButton" class="button secondary" type="button">Export backup</button>
+          <button id="importButton" class="button secondary" type="button">Import data</button>
+          <button id="clearButton" class="button danger" type="button">Clear local data</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>Not medical advice or contraception.</strong> Estimates are only as good as the data you log. If your cycle is consistently irregular, painful, or suddenly changes, talk to a clinician.</p>
+    </footer>
+  </div>
+
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

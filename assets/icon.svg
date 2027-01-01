@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">LunaCycle icon</title>
+  <desc id="desc">A pink crescent moon over a dark purple background.</desc>
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#4b2b68"/>
+      <stop offset="0.55" stop-color="#241a3b"/>
+      <stop offset="1" stop-color="#171226"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="0.45" stop-color="#ff8fb3"/>
+      <stop offset="1" stop-color="#ff3f82"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="382" cy="122" r="7" fill="#fff7fb" opacity="0.85"/>
+  <circle cx="104" cy="156" r="5" fill="#fff7fb" opacity="0.7"/>
+  <circle cx="416" cy="344" r="5" fill="#fff7fb" opacity="0.65"/>
+  <circle cx="138" cy="392" r="8" fill="#fff7fb" opacity="0.75"/>
+  <path filter="url(#glow)" fill="url(#moon)" d="M331 71c-91 20-157 101-157 190 0 109 88 197 197 197 24 0 47-4 68-13-31 25-72 40-116 40-100 0-181-81-181-181 0-92 69-168 158-180 10-2 21-28 31-53Z"/>
+  <circle cx="220" cy="190" r="17" fill="#fff7fb" opacity="0.22"/>
+  <circle cx="184" cy="282" r="24" fill="#fff7fb" opacity="0.16"/>
+  <circle cx="251" cy="352" r="13" fill="#fff7fb" opacity="0.18"/>
+</svg>

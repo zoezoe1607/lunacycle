@@ -1,0 +1,13 @@
+# Private health data — never commit or upload this file.
+notion-import.private.json
+
+# Internal delivery/project-management docs — local only, not for the public repo.
+lunacycle-delivery/
+SYSTEM_INSTRUCTION.md
+
+# Local release bundle — user uploads its contents manually if preferred.
+lunacycle-public.zip
+
+# OS/editor junk
+.DS_Store
+*.swp
